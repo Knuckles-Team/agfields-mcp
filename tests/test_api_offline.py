@@ -93,7 +93,7 @@ def test_clients_use_injected_transport(monkeypatch):
 
     # Every injected client is the mocked transport (httpx keeps it private).
     for api in (nws, nexrad, terrain, soils, nass, system):
-        assert isinstance(getattr(api.client, "_transport", None), httpx.MockTransport)
+        assert isinstance(getattr(api._client, "_transport", None), httpx.MockTransport)
 
 
 def test_no_http_client_construction_outside_auth():

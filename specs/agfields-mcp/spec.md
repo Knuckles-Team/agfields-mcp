@@ -20,7 +20,7 @@ This specification grants no service access, credential creation, deployment, or
 
 ## User Scenarios & Testing
 
-### User Story 1 — Field weather (P1)
+### User Story 1 - Field weather (Priority: P1)
 
 Given a lat/lon, the operator resolves the NWS grid point and reads forecast, hourly forecast, nearby observation stations, the latest observation, and active alerts.
 
@@ -29,7 +29,7 @@ Given a lat/lon, the operator resolves the NWS grid point and reads forecast, ho
 1. **Given** a coordinate, **When** the points lookup runs, **Then** the reply carries the grid id and the forecast URLs used by later calls (no redirect-following needed).
 2. **Given** a zone or state, **When** alerts are requested, **Then** active alerts come back for that query kind only (`area`, `zone`, or `point`).
 
-### User Story 2 — Radar scans (P1)
+### User Story 2 - Radar scans (Priority: P1)
 
 Given a radar site and day, the operator lists archive scans and indexes one scan without decoding moment values.
 
@@ -38,15 +38,15 @@ Given a radar site and day, the operator lists archive scans and indexes one sca
 1. **Given** a site and date, **When** scans are listed, **Then** the reply carries object keys, sizes, and the pagination token.
 2. **Given** one scan object, **When** indexed, **Then** the reply carries the record-type census, observation-time range decoded from the AR2 volume header, elevation cuts, and the moment-block inventory (name, gate count, spacing) — no moment-value decoding.
 
-### User Story 3 — Terrain from 3DEP (P1)
+### User Story 3 - Terrain from 3DEP (Priority: P1)
 
 Given coordinates, the operator reads ground elevation and derives slope, a profile, a sampled grid, D8 flow direction/accumulation with sink detection, and a cut-and-fill estimate against a target grade. Derivatives are deterministic functions of sampled elevations.
 
-### User Story 4 — Soils (P1)
+### User Story 4 - Soils (Priority: P1)
 
 Given a coordinate or bounding box, the operator reads SSURGO map units (symbol, name, key, survey area, farmland classification, capability class) from the NRCS geodata platform.
 
-### User Story 5 — Keyed statistics (P1)
+### User Story 5 - Keyed statistics (Priority: P1)
 
 Given a configured QuickStats key (server-side only), the operator discovers parameter values, counts records, and queries published statistics. Without a key every NASS tool refuses with a configuration error naming the environment reference.
 
@@ -65,7 +65,7 @@ Given a configured QuickStats key (server-side only), the operator discovers par
 - **FR-003**: The terrain client serves `terrain_elevation_point`, `terrain_elevation_profile`, and `terrain_slope_at_point` over the keyless EPQS `/v1/json` endpoint. Rows: `CONN-AGFIELDS-MCP-R003`. Tests: `tests/test_api_terrain.py::test_elevation_point_parses_value`, `tests/test_api_terrain.py::test_profile_is_bounded`, `tests/test_api_terrain.py::test_slope_from_neighborhood`.
 - **FR-004**: Terrain derivatives are pure deterministic functions in `agfields_mcp/terrain.py` (no I/O) served by `terrain_grid_sample`, `terrain_flow_analysis` (D8 direction/accumulation, sink detection), and `terrain_cut_fill_estimate` (volume vs target grade). Rows: `CONN-AGFIELDS-MCP-R004`. Tests: `tests/test_terrain_derivatives.py::test_d8_directions_on_synthetic_surface`, `tests/test_terrain_derivatives.py::test_accumulation_and_sink_detection`, `tests/test_terrain_derivatives.py::test_cut_fill_volumes`, `tests/test_terrain_derivatives.py::test_grid_sample_refuses_oversized_bbox`.
 - **FR-005**: The soils client serves `soils_mapunit_at_point` and `soils_mapunits_in_bbox` against the NRCS geodata `soils/cg_soils` MUPolygon layer, returning the published SSURGO fields. Rows: `CONN-AGFIELDS-MCP-R005`. Tests: `tests/test_api_soils.py::test_mapunit_at_point_returns_attributes`, `tests/test_api_soils.py::test_bbox_query_is_bounded`.
-- **FR-006**: The NASS client serves `nass_param_values`, `nass_counts`, and `nass_quickstats`; the key resolves server-side from the `AGFIELDS_NASS_API_KEY` environment reference and is sent as the `key` query parameter; missing or invalid keys refuse with a credential error. Rows: `CONN-AGFIELDS-MCP-R006`. Tests: `tests/test_api_nass.py::test_refuses_without_key`, `tests/test_api_nass.py::test_key_sent_as_query_param`, `tests/test_api_nass.py::test_counts_and_param_values`.
+- **FR-006**: The NASS client serves `nass_param_values`, `nass_counts`, and `nass_quickstats`; the key resolves server-side from the `AGFIELDS_NASS_API_KEY` environment reference and is sent as the `key` query parameter; missing or invalid keys refuse with a credential error. Rows: `CONN-AGFIELDS-MCP-R006`. Tests: `tests/test_api_nass.py::test_refuses_without_key`, `tests/test_api_nass.py::test_key_sent_as_query_param`, `tests/test_api_nass.py::test_param_values_and_counts_passthrough`.
 - **FR-007**: Every served tool has a stable documented identifier; `docs/usage.md` carries a served-surface table binding each identifier to its client operation so downstream rows can bind exactly. Rows: `CONN-AGFIELDS-MCP-R007`. Tests: `tests/test_mcp_surface.py::test_tool_catalog_matches_documented_surface`.
 - **FR-008**: The connector registers its packaged content explicitly through SDK entry points (`scion_sdk.connector`, `scion_sdk.prompt_providers`) and ships prompts, skills, and ontology in-package. Rows: `CONN-AGFIELDS-MCP-R008`. Tests: `tests/test_connector_content.py::test_entry_points_declared`, `tests/test_connector_content.py::test_packaged_content_present`.
 - **FR-009**: The package imports no retired connector helpers: no `agent_utilities.*`, no `agent-connector-sdk`, no `native_ingest`; every `scion_sdk` import resolves at runtime. Rows: `CONN-AGFIELDS-MCP-R009`. Tests: `tests/test_import_hygiene.py::test_no_retired_imports`, `tests/test_import_hygiene.py::test_scion_sdk_imports_resolve`.
@@ -91,3 +91,10 @@ Status is computed by the delivery lifecycle; these rows record owner-approved b
 - **SC-002**: The full test suite passes offline (mocked transports) with zero live-network dependencies; live evidence stays in `.discovery/` with hashes. Rows: `CONN-AGFIELDS-MCP-R010`.
 - **SC-003**: A missing NASS key refuses every NASS tool with a message naming `AGFIELDS_NASS_API_KEY`; no tool argument accepts a credential. Rows: `CONN-AGFIELDS-MCP-R006`, `CONN-AGFIELDS-MCP-R012`.
 - **SC-004**: Terrain derivatives are bit-identical across runs for identical sampled grids (pure functions, unit-tested without I/O). Rows: `CONN-AGFIELDS-MCP-R004`.
+
+## Assumptions
+
+- The five source services stay keyless and public, except NASS QuickStats, whose free key the operator configures server-side.
+- The NEXRAD archive stays anonymously readable on the `unidata-nexrad-level2` bucket; the retired bucket is not used.
+- EPQS stays the keyless 3DEP point service; a coverage miss is a service error, not data to fabricate.
+- `scion-sdk` owns the connector runtime, content registration, and ingest contracts this package consumes.
