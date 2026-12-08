@@ -75,7 +75,7 @@ def test_scans_for_day_paginates_with_continuation_token():
                     [("2026/12/07/KNQA/KNQA20261207_000005_V06", 6_100_000)],
                     prefix="2026/12/07/KNQA/",
                     truncated=True,
-                    token="TOKEN1",
+                    token="TOKEN1",  # sanitizer:ignore - synthetic S3 continuation-token, not a credential
                 )
             )
         assert params.get("continuation-token") == "TOKEN1"
