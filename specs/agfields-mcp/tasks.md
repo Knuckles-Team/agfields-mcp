@@ -1,0 +1,19 @@
+# CONN-AGFIELDS-MCP — Tasks
+
+Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requirements.md](requirements.md).
+
+Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task per requirement row; order is producer first — clients, then the served surface, then docs and gates.
+
+- [x] T001 [US1] CONN-AGFIELDS-MCP-R001 NWS points→gridpoint chain and six served tools.
+- [x] T002 [US2] CONN-AGFIELDS-MCP-R002 NEXRAD site catalog, day listing, AR2 scan index.
+- [x] T003 [US3] CONN-AGFIELDS-MCP-R003 EPQS elevation point, profile, slope.
+- [x] T004 [US3] CONN-AGFIELDS-MCP-R004 Pure deterministic terrain derivatives.
+- [x] T005 [US4] CONN-AGFIELDS-MCP-R005 NRCS SSURGO map unit point and bbox queries.
+- [x] T006 [US5] CONN-AGFIELDS-MCP-R006 NASS QuickStats keyed client.
+- [x] T007 [US1] CONN-AGFIELDS-MCP-R007 Stable served-surface identifiers documented.
+- [x] T008 [US1] CONN-AGFIELDS-MCP-R008 Explicit SDK content registration.
+- [x] T009 [US1] CONN-AGFIELDS-MCP-R009 No retired connector-helper imports.
+- [x] T010 [US1] CONN-AGFIELDS-MCP-R010 Mocked-transport tests only; live evidence separate.
+- [x] T011 [US1] CONN-AGFIELDS-MCP-R011 Deterministic two-directional catalog parity.
+- [x] T012 [US5] CONN-AGFIELDS-MCP-R012 Credential boundary: server-side resolution only.
+- [x] T013 [US1] CONN-AGFIELDS-MCP-R013 Timeouts, contact user agent, pre-I/O bounds.

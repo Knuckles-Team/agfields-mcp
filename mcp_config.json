@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "agfields-mcp": {
+      "command": "uv",
+      "args": [
+        "run",
+        "agfields-mcp"
+      ],
+      "env": {
+        "TRANSPORT": "stdio"
+      }
+    }
+  }
+}
