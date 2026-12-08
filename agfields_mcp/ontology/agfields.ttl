@@ -1,0 +1,35 @@
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix : <https://knuckles-team.github.io/ontology/connector/agfields#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Agfields-mcp agricultural field-intelligence ontology — NEXRAD Level II
+# archive scans and their radar sites. Classes and properties live in the
+# connector namespace; only the owl:Ontology node gets the per-package IRI.
+# Every class rolls up to the medulla core namespace through rdfs:subClassOf
+# (SDK ontology-rollup conformance).
+
+:RadarScan a owl:Class ;
+    rdfs:subClassOf core:Dataset ;
+    rdfs:label "NEXRAD Level II radar scan" ;
+    rdfs:comment "One archive scan object (SITE_YYYYMMDD_HHMMSS_V06) in the anonymous unidata NEXRAD Level II archive; identified by its S3 object key." ;
+    rdfs:isDefinedBy <https://knuckles-team.github.io/ontology/connector/agfields> .
+
+:RadarSite a owl:Class ;
+    rdfs:subClassOf core:Place ;
+    rdfs:label "WSR-88D radar site" ;
+    rdfs:comment "A WSR-88D Doppler radar station whose Level II scans are archived; identified by its 4-character identifier." ;
+    rdfs:isDefinedBy <https://knuckles-team.github.io/ontology/connector/agfields> .
+
+:scanOfSite a owl:ObjectProperty ;
+    rdfs:label "scan of site" ;
+    rdfs:comment "Links an archive scan to the radar site that produced it." ;
+    rdfs:domain :RadarScan ;
+    rdfs:range :RadarSite ;
+    rdfs:isDefinedBy <https://knuckles-team.github.io/ontology/connector/agfields> .
+
+<https://knuckles-team.github.io/ontology/connector/agfields> a owl:Ontology ;
+    rdfs:label "agfields-mcp connector ontology" ;
+    rdfs:comment "Typed classes for the records agfields-mcp ingests: NEXRAD Level II archive scans and their radar sites." ;
+    owl:versionInfo "0.1.0" .

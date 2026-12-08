@@ -1,0 +1,77 @@
+name: Cross-platform coverage
+
+# Report-only (continue-on-error on every step) -- never blocks; the gated
+# route is connector.yml. scripts/check_import_safety.py auto-detects this
+# package's import name from pyproject.toml's [project].name, so this file
+# needs no per-package templating. See that script's own docstring for
+# exactly what --simulate-windows does and does not model, and its
+# sys.platform-guard false-positive limitation -- if this package
+# legitimately guards a POSIX-only import behind
+# `sys.platform == "win32"`, add `--exclude <dotted.module.name>` to the
+# windows job below.
+
+on:
+  pull_request:
+    paths:
+      - 'agfields_mcp/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/windows-ci.yml'
+  push:
+    branches:
+      - 'main'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows coverage (report only, never blocks)
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: '0.11.7'
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Sync test environment
+        id: sync
+        continue-on-error: true
+        run: |
+          uv sync --extra test
+          echo "$PWD/.venv/Scripts" >> "$GITHUB_PATH"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Cross-platform import safety (real Windows interpreter)
+        if: steps.sync.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/check_import_safety.py
+
+      - name: Unit tests
+        if: steps.sync.outcome == 'success'
+        continue-on-error: true
+        run: python3 -m pytest tests -q --tb=short
+
+      - name: Windows coverage summary
+        if: always()
+        run: |
+          echo "## Windows coverage ran in report-only mode" >> "$GITHUB_STEP_SUMMARY"
+          echo "Both steps above use continue-on-error: true -- a red step" >> "$GITHUB_STEP_SUMMARY"
+          echo "here is a real Windows regression and never blocks the" >> "$GITHUB_STEP_SUMMARY"
+          echo "publish pipeline." >> "$GITHUB_STEP_SUMMARY"
