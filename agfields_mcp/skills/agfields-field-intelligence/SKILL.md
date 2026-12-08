@@ -2,7 +2,7 @@
 name: agfields-field-intelligence
 skill_type: skill
 description: >-
-  Read agricultural field intelligence through the agfields-mcp MCP server — field weather (NWS forecast, hourly forecast, observations, alerts), the NEXRAD Level II radar archive (sites near a point, one day's scans, AR2 scan index), USGS 3DEP elevation with deterministic terrain derivatives (slope, profile, grid, D8 flow, cut-and-fill), NRCS SSURGO soil map units, and USDA NASS QuickStats. Use when the agent must answer questions about a field's weather, radar coverage, terrain, soils, or published crop statistics.
+  Read agricultural field intelligence through the agfields-mcp MCP server: NWS field weather and alerts, NEXRAD Level II radar archive scans, USGS 3DEP elevation with terrain derivatives, NRCS SSURGO soil map units, and keyed NASS crop statistics. Use for questions about a field's weather, radar, terrain, soils, or crop statistics.
 license: MIT
 tags: []
 metadata:

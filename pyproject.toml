@@ -56,6 +56,10 @@ override-dependencies = [
     "fastmcp-slim[client,server]>=4.1.0",
 ]
 
+# "bu" is the NASS QuickStats unit code for bushels (unit_desc values), not a typo.
+[tool.pipelines.codespell]
+ignore_words = [ "bu",]
+
 [tool.setuptools.package-data]
 agfields_mcp = [ "mcp_config.json", "prompts/**", "skills/**", "ontology/**",]
 

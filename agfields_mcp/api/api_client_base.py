@@ -23,10 +23,6 @@ class ApiClientBase:
             client = build_http_client()
         self._client = client
 
-    @property
-    def client(self) -> httpx.Client:
-        return self._client
-
     def _get_json(self, url: str, params: dict[str, Any] | None = None) -> Any:
         resp = self._client.get(url, params=params)
         self._raise_for_status(resp, url)
