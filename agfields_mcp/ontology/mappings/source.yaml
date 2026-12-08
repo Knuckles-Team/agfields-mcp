@@ -1,0 +1,20 @@
+# Mapping declaration for the agfields-mcp ingest contract.
+#
+# The SHA-256 of this file's bytes binds agfields_mcp.kg_ingest.CONTRACT;
+# a changed declaration is refused (contract_not_accepted) until the engine
+# accepts the new one. Edit the declarations, not the tools.
+connector: agfields-mcp
+package: agfields_mcp
+sources:
+  nexrad_scans:
+    tool: nexrad_scans_for_day
+    source_id: nexrad_scans
+    record_type: RadarScan
+    id_field: key
+    records_path: scans
+    ontology:
+      node: RadarScan
+      site_node: RadarSite
+      edges:
+        - relationship: scanOfSite
+          target: RadarSite
