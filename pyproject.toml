@@ -9,7 +9,7 @@ description = "Agricultural field-intelligence connector: NWS weather, NEXRAD ra
 readme = "README.md"
 classifiers = [ "Development Status :: 4 - Beta", "License :: OSI Approved :: MIT License", "Environment :: Console", "Operating System :: POSIX :: Linux", "Programming Language :: Python :: 3",]
 requires-python = ">=3.12, <3.15"
-dependencies = [ "scion-sdk[mcp]>=0.12.1,<0.15", "httpx>=0.28.1",]
+dependencies = [ "scion-sdk[mcp]>=0.15.1,<0.16", "httpx>=0.28.1",]
 [[project.authors]]
 name = "Repository Maintainers"
 email = "maintainers@knuckles.team"
@@ -37,14 +37,6 @@ members = ["."]
 
 [tool.setuptools]
 include-package-data = true
-
-[tool.ruff]
-line-length = 88
-target-version = "py312"
-
-[tool.ruff.lint]
-select = [ "E", "F", "I", "UP", "B",]
-ignore = [ "E402", "E501", "B008",]
 
 [tool.mypy]
 python_version = "3.12"

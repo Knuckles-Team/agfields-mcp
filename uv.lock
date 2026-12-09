@@ -29,7 +29,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8.0" },
     { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=0.24" },
-    { name = "scion-sdk", extras = ["mcp"], specifier = ">=0.12.1,<0.15" },
+    { name = "scion-sdk", extras = ["mcp"], specifier = ">=0.15.1,<0.16" },
 ]
 provides-extras = ["mcp", "all", "test"]
 
@@ -1230,7 +1230,7 @@ wheels = [
 
 [[package]]
 name = "scion-sdk"
-version = "0.14.2"
+version = "0.15.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -1244,9 +1244,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "rdflib" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9d/1c/b94ebeed6f508500bacfd78785063f8c5f03157fd33897f38dfa3b7611da/scion_sdk-0.14.2.tar.gz", hash = "sha256:85810fc0314fc0ede0bfcf13f3143f1a129ac710bb23ff0c094de4f7944a4414", size = 1610199, upload-time = "2026-12-04T01:45:03.097Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8a/e6/c8984a04058aeba7dc03343b696de98c2e77d236eb53952b8e118664b741/scion_sdk-0.15.1.tar.gz", hash = "sha256:12d8a893175d251fd230e5c2fdd4d773fd5843b17dbe34b848a2b79c4abc91e3", size = 1616872, upload-time = "2026-12-05T06:49:40.479Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f2/79/fac3d7b405142dd6f6c5caa32fec10d24cbe9f36d306fb375817d5966c27/scion_sdk-0.14.2-py3-none-any.whl", hash = "sha256:f7d07a512dfd5cbcd52f8f383d0a9052412b9ca7b83dbf9852ef467ced5067e5", size = 1482144, upload-time = "2026-12-04T01:45:01.553Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/17/aa4e8634ab139ee6625703da30ecf4fb23f9b96bc11f81694ab30eeffe47/scion_sdk-0.15.1-py3-none-any.whl", hash = "sha256:71b978a1c6668f07f966b32f6e8ca235315785b306113e226234847c894b13af", size = 1483196, upload-time = "2026-12-05T06:49:38.582Z" },
 ]
 
 [package.optional-dependencies]
