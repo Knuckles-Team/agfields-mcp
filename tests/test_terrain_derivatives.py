@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import pytest
 from helpers import RequestCatcher, build_api, refusing_responder
+from scion_sdk.exceptions import RefusalError
 
 from agfields_mcp import config, terrain
 
@@ -99,10 +100,11 @@ def test_grid_sample_refuses_oversized_bbox():
     """Bound enforcement happens before any I/O (FR-013)."""
     catcher = RequestCatcher(refusing_responder("grid sampling escaped the bound"))
     api = build_api(catcher)
-    with pytest.raises(ValueError, match="bound"):
+    with pytest.raises(RefusalError) as error:
         api.terrain_grid_sample(
             north=36.0, west=-91.0, south=35.0, east=-90.0, spacing_m=10.0
         )
+    assert error.value.reason == "bound_exceeded"
     assert catcher.count == 0
 
 
