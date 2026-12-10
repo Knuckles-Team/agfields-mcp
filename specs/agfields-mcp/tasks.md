@@ -17,3 +17,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task pe
 - [x] T011 [US1] CONN-AGFIELDS-MCP-R011 Deterministic two-directional catalog parity.
 - [x] T012 [US5] CONN-AGFIELDS-MCP-R012 Credential boundary: server-side resolution only.
 - [x] T013 [US1] CONN-AGFIELDS-MCP-R013 Timeouts, contact user agent, pre-I/O bounds.
+- [x] T014 [US1] CONN-AGFIELDS-MCP-R014 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.

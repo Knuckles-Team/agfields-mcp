@@ -15,6 +15,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from scion_sdk.exceptions import RefusalError
+
 EARTH_RADIUS_M = 6_371_008.8  # mean Earth radius (IUGG)
 
 # (direction code, row delta, col delta) — clockwise from north.
@@ -47,9 +49,10 @@ def check_grid(n_rows: int, n_cols: int, max_cells: int) -> None:
     if n_rows < 2 or n_cols < 2:
         raise ValueError("grid must be at least 2x2")
     if n_rows * n_cols > max_cells:
-        raise ValueError(
+        raise RefusalError(
+            "bound_exceeded",
             f"grid of {n_rows}x{n_cols} exceeds the {max_cells}-cell bound; "
-            "reduce the extent or increase spacing"
+            "reduce the extent or increase spacing",
         )
 
 

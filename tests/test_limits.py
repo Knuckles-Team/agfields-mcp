@@ -16,6 +16,7 @@ from helpers import (
     refusing_responder,
     s3_list_xml,
 )
+from scion_sdk.exceptions import RefusalError
 
 from agfields_mcp import config
 from agfields_mcp.auth import build_http_client
@@ -44,8 +45,9 @@ def test_bounds_refused_before_io():
     # Grid: an oversized extent refuses before any request.
     grid_catcher = RequestCatcher(refusing_responder("grid sampling escaped the bound"))
     grid_api = build_api(grid_catcher)
-    with pytest.raises(ValueError, match="bound"):
+    with pytest.raises(RefusalError) as error:
         grid_api.terrain_grid_sample(36.0, -91.0, 35.0, -90.0, spacing_m=10.0)
+    assert error.value.reason == "bound_exceeded"
     assert grid_catcher.count == 0
 
     # Soils: bbox feature counts clamp to the observed service maximum.
