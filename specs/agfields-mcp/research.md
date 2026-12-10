@@ -21,7 +21,7 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 ## Assumptions
 
-- A-1: The weather, terrain, soils and radar services need no credential. Status: resolved-by-fact `agfields_mcp/config.py:19`. Decision: those clients send no key.
+- A-1: The weather, terrain, soils and radar services need no credential. Status: resolved-by-fact `agfields_mcp/auth.py:24` (the shared client sets only the user agent and accept headers). Decision: those clients send no key.
 - A-2: The NASS key is the only secret. Status: resolved-by-fact `agfields_mcp/auth.py:42`. Decision: resolve it server-side and never accept it as a tool argument.
 - A-3: A contract refusal code appears in the row in upper case. Status: decided D-1. Decision: the row grammar takes `CODE_NAME`, and the contract declares the same name in lower case.
 - A-4: The scan byte bound refuses during the request, not before it. Status: resolved-by-fact `agfields_mcp/api/api_client_nexrad.py:139`. Decision: the row text keeps the bound and the spec states the timing.
@@ -47,12 +47,12 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 - constitution: none found
 - ecosystem-boundaries: none found; the connector owns calls and mappings only
 - C-1: The contract declares codes such as `no_coverage` in lower case, and the row grammar takes upper case. Resolution: decided D-1.
-- C-2: R013 says oversized asks refuse before any I/O, and the scan byte cap refuses during the download. Resolution: decided D-2.
+- C-2: R013 and FR-013 said oversized asks refuse before any I/O, while profile samples, scan listings and soils counts clamp and the scan byte cap refuses during the download. Resolution: decided D-2.
 
 ## Decisions
 
 - D-1: Each row cites the declared code in upper case. The code `unauthorized` has no underscore and cannot take the row grammar, so R006 lists `CREDENTIAL_MISSING` only.
-- D-2: Argument bounds refuse before any request. The scan byte bound refuses from the response headers or during the bounded stream, as `agfields_mcp/api/api_client_nexrad.py:139` shows.
+- D-2: A grid beyond its cell cap refuses before any request; profile, listing and soils counts clamp. The scan byte bound refuses from the response headers or during the bounded stream, as `agfields_mcp/api/api_client_nexrad.py:139` shows.
 
 ## Alternatives
 
@@ -65,6 +65,9 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 ## Review
 
 Author: connector author agent
-Reviewer: PENDING-INDEPENDENT-REVIEW
+Reviewer: independent reviewer agent
 - R-1: The contract code `unauthorized` is missing from the R006 refusal list. Closed by: decided D-1
 - R-2: The scan byte bound refuses during the download and not before I/O. Closed by: decided D-2
+- R-3: FR-013, the plan and the soils edge case claimed that profile samples, bbox record counts and scan listings refuse before any I/O, and the code clamps them (`agfields_mcp/api/api_client_terrain.py:84`, `agfields_mcp/api/api_client_soils.py:72`, `agfields_mcp/api/api_client_nexrad.py:96`); only the grid refuses (`agfields_mcp/api/api_client_terrain.py:162`). Closed by: decided D-2
+- R-4: The plan and the NASS edge case said a `401` names the environment reference; `agfields_mcp/api/api_client_base.py:49` raises `AuthError` with the status, URL and body only, and only `agfields_mcp/auth.py:46` names the reference. Closed by: `CONN-AGFIELDS-MCP-R006`
+- R-5: A-1 cited a base-URL setting that does not show the absence of a key. Closed by: `CONN-AGFIELDS-MCP-R012`
