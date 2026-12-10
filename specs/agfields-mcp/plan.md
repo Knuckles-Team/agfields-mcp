@@ -16,7 +16,7 @@ The connector serves 21 read-only tools over five public-source domains — NWS 
 - **Testing**: pytest with injected `httpx.MockTransport`; served surface through an in-process MCP client; the SDK conformance plugin
 - **Target Platform**: Linux containers (fleet pipeline images); a Windows CI lane
 - **Project Type**: connector (MCP server)
-- **Performance Goals**: bounded requests only; oversized asks refuse before any I/O
+- **Performance Goals**: bounded requests only; a grid beyond its cell cap refuses before any I/O; profile samples, scan listings and soils bbox counts clamp to their caps; the scan byte bound refuses during the download
 - **Constraints**: offline test suite by construction; no credential in a tool argument or response field
 - **Scale/Scope**: 21 served tools across five domains plus `system_health`
 
@@ -62,7 +62,7 @@ No unknowns. Each endpoint was verified by bounded live probes recorded hash-bou
 - **Cohesion:** one domain per mixin under `agfields_mcp/api/`; the AR2 walker and the terrain derivatives are pure modules with no I/O.
 - **Dependency direction:** `agfields_mcp` depends on `scion-sdk` and `httpx` only; nothing in the workspace depends on this package.
 - **Interface depth:** None — the served surface reuses the SDK `Connector` registration and the FastMCP tool decorators; no additional abstraction layer is introduced.
-- **Special cases:** an AR2 walk that desynchronizes refuses; an EPQS point outside coverage surfaces the service error; a NASS `401` maps to a credential error naming the environment reference.
+- **Special cases:** an AR2 walk that desynchronizes refuses; an EPQS point outside coverage surfaces the service error; a NASS `401` or `403` maps to `AuthError` whose message carries the status, the URL and the first 200 bytes of the body; only a missing key names the environment reference.
 - **State:** none — clients are stateless per request and the NASS key is resolved from the operator environment at call time.
 - **Environment:** Python 3.12–3.14; the offline suite injects mocked transports; live evidence is bounded and hash-bound under `.discovery/`.
 

@@ -55,8 +55,8 @@ Given a configured QuickStats key (server-side only), the operator discovers par
 - A NEXRAD scan whose AR2 walk desynchronizes refuses with a parse error instead of returning a partial index.
 - A terrain sample grid that exceeds its bound refuses before any request is made.
 - An EPQS point outside coverage returns the service error, not a fabricated elevation.
-- A soils bbox exceeding the service record bound refuses or pages deterministically.
-- NASS `401 unauthorized` surfaces as a credential error naming `AGFIELDS_NASS_API_KEY`, never as a silent empty result.
+- A soils bbox asking for more records than the service maximum clamps the ask to that maximum and sets `possibly_truncated` when the cap is reached.
+- NASS `401` or `403` surfaces as `AuthError` with the status and URL, never as a silent empty result. Only a missing key names `AGFIELDS_NASS_API_KEY`.
 
 ## Requirements
 
@@ -72,7 +72,7 @@ Given a configured QuickStats key (server-side only), the operator discovers par
 - **FR-010**: All API tests run against injected mocked transports and never open a network socket; live endpoint evidence is separate, bounded, and hash-bound in `.discovery/`. Rows: `CONN-AGFIELDS-MCP-R010`. Tests: `tests/test_api_offline.py::test_clients_use_injected_transport`.
 - **FR-011**: Catalog parity is deterministic: every vendored client operation has exactly one served tool and every served tool maps to one client operation; the inventory is generated from code, not hand-written. The catalog also serves `system_health` (connector self-description; no external I/O). Rows: `CONN-AGFIELDS-MCP-R011`. Tests: `tests/test_inventory_parity.py::test_api_tools_parity`, `tests/test_inventory_parity.py::test_inventory_is_deterministic`.
 - **FR-012**: Credentials never appear in tool arguments or responses; the only secret is the NASS key resolved server-side. Rows: `CONN-AGFIELDS-MCP-R012`. Tests: `tests/test_credentials_boundary.py::test_no_credential_arguments`, `tests/test_credentials_boundary.py::test_key_not_in_responses`.
-- **FR-013**: Every outbound request carries a timeout and the configured contact user agent; bounded tools (profile samples, grid size, scan download size, bbox record counts) refuse oversized requests before any I/O. Rows: `CONN-AGFIELDS-MCP-R013`. Tests: `tests/test_limits.py::test_user_agent_and_timeout`, `tests/test_limits.py::test_bounds_refused_before_io`.
+- **FR-013**: Every outbound request carries a timeout and the configured contact user agent; a grid beyond the cell cap refuses before any I/O, profile samples, scan listings and bbox record counts clamp to their caps, and the scan download refuses once the byte bound is exceeded (from the declared length or during the stream). Rows: `CONN-AGFIELDS-MCP-R013`. Tests: `tests/test_limits.py::test_user_agent_and_timeout`, `tests/test_limits.py::test_bounds_refused_before_io`.
 
 ## Queued domains (specified, not implemented)
 
