@@ -6,6 +6,9 @@
 
 > Agricultural field-intelligence connector: NWS weather, NEXRAD radar archive, USGS 3DEP terrain, NRCS soils, NASS QuickStats.
 
+**Narrated overview:** [watch the video (about a minute)](https://github.com/Knuckles-Team/agfields-mcp/releases/download/video-0.1.0/final.mp4) ·
+[poster frame](https://github.com/Knuckles-Team/agfields-mcp/releases/download/video-0.1.0/poster.png)
+
 ## Overview
 
 **agfields-mcp** serves agricultural field intelligence from five public-source domains behind one governed MCP entry point. Four domains are keyless. The fifth, NASS QuickStats, uses a free key that resolves server-side and never appears in a tool argument or a response field. The SDK serves everything over MCP: tools, prompts, skills, ontology resources and the declared data source (`connector://resources`).

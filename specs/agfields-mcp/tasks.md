@@ -19,3 +19,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task pe
 - [x] T013 [US1] CONN-AGFIELDS-MCP-R013 Timeouts, contact user agent, pre-I/O bounds.
 - [x] T014 [US1] CONN-AGFIELDS-MCP-R014 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
 - [ ] T015 [US1] CONN-AGFIELDS-MCP-R015 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T016 [US1] CONN-AGFIELDS-MCP-R016 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T017 [US1] CONN-AGFIELDS-MCP-R017 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
