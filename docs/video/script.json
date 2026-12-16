@@ -1,0 +1,42 @@
+{
+  "topic": "agfields-mcp — agricultural field-intelligence sources",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Four domains are keyless."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "agfields-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "The fifth, NASS QuickStats, uses a free key that resolves server-side and never appears in a tool argument or a response field."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "The SDK serves everything over MCP: tools, prompts, skills, ontology resources and the declared data source (connector://resources)."
+    },
+    {
+      "beat": "connect",
+      "source": "README.md",
+      "text": "The AR2 (NEXRAD Level II V06) record walker and the terrain derivatives (profile, slope, grid sample, D8 flow, cut-fill) are pure functions."
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "Every request carries a timeout and a contact user agent, and bounded tools refuse or clamp oversized asks before the expensive I/O."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "The NASS key is read from the operator environment at request time, server side only."
+    }
+  ]
+}
