@@ -14,6 +14,36 @@ Code: `agfields_mcp/` (package), `agfields_mcp/api/` (vendored clients), `agfiel
 
 Evidence: `.discovery/DISCOVERY-EVIDENCE.md` (bounded live probes, hash-bound) and `.discovery/AR2-NEXRAD-VERIFIED.md` (NEXRAD AR2 format verification).
 
+## Overlap check
+
+Checked on 2026-12-22 against the connector repositories of the fleet by their specs.
+
+- `stratigraph-connector` owns the reads of elevation and soil map units. `CONN-AGFIELDS-MCP-R016` removes both from this connector.
+- No other connector of the fleet serves the radar archive or the farm statistics of this connector.
+
+## Cross-connector use cases
+
+### CQ-1 Which fields lie on soils with a low capability class and a steep slope?
+
+- Join keys: the bounding box of the field to the region of the soil map unit and of the elevation surface.
+- OWL: the soil map unit of the owning connector extends core:Region.
+- SHACL: every elevation grid names its region and its cell size.
+- UQL: SELECT ?u ?s WHERE { ?u a stratigraph:SoilMapUnit . ?s a stratigraph:ElevationSurface ; core:relatedTo ?u }
+
+### CQ-2 Which radar scans cover a flood zone during a storm?
+
+- Join keys: the place of the radar site to the region of the flood zone.
+- OWL: :RadarScan rdfs:subClassOf core:Dataset; :RadarSite rdfs:subClassOf core:Place.
+- SHACL: every :RadarScan names one :RadarSite and one time.
+- UQL: SELECT ?scan ?zone WHERE { ?scan a ag:RadarScan ; core:relatedTo ?zone . ?zone a core:Region }
+
+### CQ-3 Which counties with a falling yield also report few groundwater reserves?
+
+- Join keys: the county code of the statistic to the region of the groundwater observation.
+- OWL: both records name a core:Region.
+- SHACL: every statistic names one region, one year and one unit.
+- UQL: SELECT ?r WHERE { ?stat core:relatedTo ?r . ?well core:relatedTo ?r . ?r a core:Region }
+
 ## Non-goals
 
 This specification grants no service access, credential creation, deployment, or approval exception. The connector must not implement a graph engine, independent policy authority, or duplicate SDK runtime. Publication (registry, package index, fleet registration) is owner-gated and out of scope for this spec.

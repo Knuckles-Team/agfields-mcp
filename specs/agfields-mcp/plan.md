@@ -87,4 +87,5 @@ The repository pre-commit hooks apply: ruff check and format, `connector-standar
 
 ## Cross-repo seams
 
-None. The connector consumes the published `scion-sdk` contracts only; no bilateral row agreement is owned by this repository.
+- `CONN-AGFIELDS-MCP-R015` relies on `PIPE-GATES-R014.17`. Contract: [contracts/surface-aggregator-read.md](contracts/surface-aggregator-read.md).
+- `CONN-AGFIELDS-MCP-R016` leaves elevation and soils to `CONN-STRATIGRAPH-CONNECTOR-R004` and `CONN-STRATIGRAPH-CONNECTOR-R005`. Contract: [contracts/elevation-and-soils.md](contracts/elevation-and-soils.md).

@@ -19,3 +19,8 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. One task pe
 - [x] T013 [US1] CONN-AGFIELDS-MCP-R013 Timeouts, contact user agent, pre-I/O bounds.
 - [x] T014 [US1] CONN-AGFIELDS-MCP-R014 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
 - [ ] T015 [US1] CONN-AGFIELDS-MCP-R015 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T016 [US1] CONN-AGFIELDS-MCP-R016 Leave elevation and soils to the one owning connector.
+  - Files: `agfields_mcp/api/api_client_terrain.py` (deleted), `agfields_mcp/api/api_client_soils.py` (deleted), `agfields_mcp/terrain.py`, new: `tests/test_one_source.py`.
+  - Outcome: The test must read the served tool list and run each terrain tool with a given grid.
+  - Refusal triggers: n/a: the row states no refusal.
+  - Accept: `pytest tests/test_one_source.py::test_no_elevation_or_soil_client_is_left -q`.
