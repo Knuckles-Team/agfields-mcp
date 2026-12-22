@@ -8,9 +8,8 @@ one governed server.
     This site is the canonical reference for `agfields-mcp`, maintained alongside
     every release.
 
-[![PyPI](https://img.shields.io/pypi/v/agfields-mcp)](https://pypi.org/project/agfields-mcp/)
 ![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/agfields-mcp)](https://github.com/Knuckles-Team/agfields-mcp/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/Knuckles-Team/agfields-mcp)](https://github.com/Knuckles-Team/agfields-mcp/blob/main/LICENSE)
 [![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/agfields-mcp)
 
 ## Overview

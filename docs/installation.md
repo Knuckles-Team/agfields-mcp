@@ -9,18 +9,20 @@
   operator-side (`AGFIELDS_NASS_API_KEY`, resolved server-side). Every other
   domain is keyless.
 
-## From PyPI (recommended)
+## From the repository (recommended)
+
+The connector is not on a package index yet, so install it from the repository.
 
 ```bash
-pip install agfields-mcp
+pip install "agfields-mcp @ git+https://github.com/Knuckles-Team/agfields-mcp"
 ```
 
 ### Optional extras
 
 | Extra | Install | Pulls in |
 |---|---|---|
-| `mcp` | `pip install "agfields-mcp[mcp]"` | MCP runtime + SDK graph client |
-| `all` | `pip install "agfields-mcp[all]"` | Everything above |
+| `mcp` | `pip install "agfields-mcp[mcp] @ git+https://github.com/Knuckles-Team/agfields-mcp"` | MCP runtime + SDK graph client |
+| `all` | `pip install "agfields-mcp[all] @ git+https://github.com/Knuckles-Team/agfields-mcp"` | Everything above |
 
 ## From source (locked environment)
 

@@ -1,7 +1,5 @@
 # agfields-mcp
 
-![PyPI - Version](https://img.shields.io/pypi/v/agfields-mcp)
-![PyPI - License](https://img.shields.io/pypi/l/agfields-mcp)
 ![GitHub last commit](https://img.shields.io/github/last-commit/Knuckles-Team/agfields-mcp)
 
 > Agricultural field-intelligence connector: NWS weather, NEXRAD radar archive, USGS 3DEP terrain, NRCS soils, NASS QuickStats.
@@ -62,8 +60,10 @@ Queued domains are specified and not served: satellite and drone imagery, yield-
 
 ## Installation
 
+The connector is not on a package index yet, so install it from the repository.
+
 ```bash
-pip install "agfields-mcp[mcp]"
+pip install "agfields-mcp[mcp] @ git+https://github.com/Knuckles-Team/agfields-mcp"
 agfields-mcp --transport stdio
 ```
 
