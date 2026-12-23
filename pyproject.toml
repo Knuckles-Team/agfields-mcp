@@ -58,6 +58,14 @@ agfields_mcp = [ "mcp_config.json", "prompts/**", "skills/**", "ontology/**",]
 [tool.setuptools.packages.find]
 include = [ "agfields_mcp*",]
 
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [ "E", "F", "I", "UP", "B",]
+ignore = [ "E402", "E501", "B008",]
+
 [[tool.autoversioner.extra]]
 path = "agfields_mcp/ontology/agfields.ttl"
 template = '    owl:versionInfo "{version}" .'
