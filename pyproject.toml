@@ -57,3 +57,23 @@ agfields_mcp = [ "mcp_config.json", "prompts/**", "skills/**", "ontology/**",]
 
 [tool.setuptools.packages.find]
 include = [ "agfields_mcp*",]
+
+[[tool.autoversioner.extra]]
+path = "agfields_mcp/ontology/agfields.ttl"
+template = '    owl:versionInfo "{version}" .'
+reason = "The ontology states the release it belongs to."
+
+[[tool.autoversioner.extra]]
+path = "agfields_mcp/prompts/agfields-mcp-data-steward.json"
+template = '  "prompt_version": "{version}",'
+reason = "The prompt states the release it belongs to."
+
+[[tool.autoversioner.extra]]
+path = "agfields_mcp/prompts/agfields-mcp-field-operator.json"
+template = '  "prompt_version": "{version}",'
+reason = "The prompt states the release it belongs to."
+
+[[tool.autoversioner.extra]]
+path = "agfields_mcp/skills/agfields-field-intelligence/SKILL.md"
+template = "  version: '{version}'"
+reason = "Skill loaders show this number."
