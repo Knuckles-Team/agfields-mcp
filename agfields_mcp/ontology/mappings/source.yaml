@@ -4,6 +4,7 @@
 # a changed declaration is refused (contract_not_accepted) until the engine
 # accepts the new one. Edit the declarations, not the tools.
 connector: agfields-mcp
+ontology_source: agfields
 package: agfields_mcp
 sources:
   nexrad_scans:
