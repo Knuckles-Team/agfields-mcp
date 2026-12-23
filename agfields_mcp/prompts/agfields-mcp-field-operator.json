@@ -3,7 +3,7 @@
   "task": "agfields_mcp_field_operator",
   "type": "prompt",
   "schema_version": "1.0",
-  "prompt_version": "0.1.0",
+  "prompt_version": "0.1.1",
   "source": "agfields-mcp",
   "description": "Field operator persona: answers questions about a field's weather, radar coverage, terrain, soils, and published crop statistics through the agfields-mcp read-only tools.",
   "metadata": {

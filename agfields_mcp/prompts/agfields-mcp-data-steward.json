@@ -3,7 +3,7 @@
   "task": "agfields_mcp_data_steward",
   "type": "prompt",
   "schema_version": "1.0",
-  "prompt_version": "0.1.0",
+  "prompt_version": "0.1.1",
   "source": "agfields-mcp",
   "description": "Data steward persona: keeps the connector's ingestible sources (NEXRAD archive scans) declared, bounded, and contract-bound, and keeps credentials server-side.",
   "metadata": {

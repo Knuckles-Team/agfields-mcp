@@ -32,4 +32,4 @@
 <https://knuckles-team.github.io/ontology/connector/agfields> a owl:Ontology ;
     rdfs:label "agfields-mcp connector ontology" ;
     rdfs:comment "Typed classes for the records agfields-mcp ingests: NEXRAD Level II archive scans and their radar sites." ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "0.1.1" .
